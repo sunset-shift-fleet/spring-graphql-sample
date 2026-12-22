@@ -2,6 +2,8 @@ spring:
   main.banner-mode: "off"
   h2.console.enabled: true
   jpa:
+    # Since Spring Boot 2.5, data.sql runs before Hibernate creates the schema unless deferred
+    defer-datasource-initialization: true
     # Disabled since a filter is declared programmatically
     open-in-view: false
     show-sql: true
